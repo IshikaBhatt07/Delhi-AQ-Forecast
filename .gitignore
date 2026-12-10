@@ -3,3 +3,5 @@ data/
 .env
 __pycache__/
 .ipynb_checkpoints/
+delhi_aq_forecast_scripts.zip
+delhi_aq_scripts/
