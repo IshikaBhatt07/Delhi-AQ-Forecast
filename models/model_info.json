@@ -1,0 +1,55 @@
+{
+  "train_end": "2026-04-30",
+  "weather_noise_level": 0.5,
+  "weather_columns": [
+    "om_temperature_2m",
+    "om_relative_humidity_2m",
+    "om_dew_point_2m",
+    "om_surface_pressure",
+    "om_precipitation",
+    "om_cloud_cover",
+    "om_wind_speed_10m",
+    "om_wind_direction_10m",
+    "om_wind_gusts_10m",
+    "om_shortwave_radiation"
+  ],
+  "horizons": [
+    24,
+    48,
+    72
+  ],
+  "expected_winter_MAE": {
+    "24": {
+      "persistence": 69.9,
+      "no_weather": 60.5,
+      "with_weather_noise_0.5": 57.7
+    },
+    "48": {
+      "persistence": 79.8,
+      "no_weather": 66.5,
+      "with_weather_noise_0.5": 62.1
+    },
+    "72": {
+      "persistence": 82.9,
+      "no_weather": 67.9,
+      "with_weather_noise_0.5": 63.8
+    }
+  },
+  "rows": {
+    "24": {
+      "training_rows": 27656,
+      "first": "2022-01-03 01:00:00",
+      "last": "2026-04-30 23:00:00"
+    },
+    "48": {
+      "training_rows": 27430,
+      "first": "2022-01-03 01:00:00",
+      "last": "2026-04-30 23:00:00"
+    },
+    "72": {
+      "training_rows": 27298,
+      "first": "2022-01-03 01:00:00",
+      "last": "2026-04-30 22:00:00"
+    }
+  }
+}
