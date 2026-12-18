@@ -1,0 +1,30 @@
+{
+  "weather_columns": [
+    "om_temperature_2m",
+    "om_relative_humidity_2m",
+    "om_dew_point_2m",
+    "om_surface_pressure",
+    "om_precipitation",
+    "om_cloud_cover",
+    "om_wind_speed_10m",
+    "om_wind_direction_10m",
+    "om_wind_gusts_10m",
+    "om_shortwave_radiation"
+  ],
+  "noise": 0.5,
+  "train_end": "2025-09-30",
+  "replay_start": "2025-10-01",
+  "replay_end": "2026-04-30",
+  "weather_spread": {
+    "om_temperature_2m": 8.215523038890867,
+    "om_relative_humidity_2m": 24.79914882063726,
+    "om_dew_point_2m": 7.404572736105829,
+    "om_surface_pressure": 6.573358424100349,
+    "om_precipitation": 0.8177108814133212,
+    "om_cloud_cover": 41.41975280331134,
+    "om_wind_speed_10m": 1.3214214343604338,
+    "om_wind_direction_10m": 104.76225845701231,
+    "om_wind_gusts_10m": 2.5551209393122107,
+    "om_shortwave_radiation": 272.9125644434563
+  }
+}
