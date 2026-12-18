@@ -64,6 +64,7 @@ with tab1:
     hr = c2.selectbox("Hour", list(range(24)), index=18)
     use_w = c3.radio("Weather input", ["No weather forecast", "With simulated forecast weather"], horizontal=True)
     t = pd.Timestamp(d) + pd.Timedelta(hours=hr)
+    st.caption("Dates are limited to Oct 2025 to Apr 2026: the only period that is both unseen by the model and recorded while the sensor was healthy.")
 
     if t not in df.index or pd.isna(df.loc[t, "pm25"]):
         st.warning("The sensor has no PM2.5 reading at that moment. Pick another hour.")
@@ -111,7 +112,7 @@ with tab2:
         "48 h": [79.8, 66.4, 66.5, 70.6, 71.2, 62.1, 59.0],
         "72 h": [82.9, 67.8, 67.9, 72.4, 70.2, 63.8, 60.8],
     })
-    st.dataframe(ev, hide_index=True)
+    st.dataframe(ev.style.format({c: "{:.1f}" for c in ["24 h", "48 h", "72 h"]}), hide_index=True)
     st.markdown("""
 - Simple models beat persistence by **13-18%** without weather.
 - Deep models (GRU, patch transformer) did **not** beat Ridge or LightGBM and were unstable between the two winters.
