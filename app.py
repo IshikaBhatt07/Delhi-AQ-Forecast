@@ -120,6 +120,19 @@ with tab2:
 - Gap repair using a neighbouring station cut error on long gaps by about 30%, but did not clearly improve final forecasts.
 """)
 
+    sp = DATA / "stage_eval.csv"
+    if sp.exists():
+        st.subheader("Decision-level scores on the unseen winter 2025-26")
+        st.write("The same replay models as the Forecast tab, scored on every hour of Oct 2025 to Apr 2026 where the sensor reported. "
+                 "'Stage' means the CPCB PM2.5 band. 'Bad hours caught' = of the hours when real PM2.5 was above 120 (Poor or worse), "
+                 "the share the forecast also put above 120.")
+        se = pd.read_csv(sp)
+        fmt = {c: "{:.1f}" for c in se.columns if c not in ("Horizon", "Model", "Hours tested")}
+        st.dataframe(se.style.format(fmt), hide_index=True)
+        st.caption("Reading it honestly: the exact stage is right about half the time and within one stage about 87% of the time. "
+                   "Winter has many high hours, so catching them is easier than it looks. Compare each model with the persistence row, not with 100%. "
+                   "False alarms are not better than persistence. One winter, one station, simulated forecast weather.")
+
 with tab3:
     st.subheader("A sensor drift we found and excluded")
     st.write("Anand Vihar and Punjabi Bagh normally read similarly (ratio 0.9 to 1.3 in clean months). "
